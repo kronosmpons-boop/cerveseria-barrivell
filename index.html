@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Cerveseria del Barri Vell &middot; Girona</title>
+  <meta name="description" content="Bon ambient, bones tapes i molt de car&agrave;cter. Al cor del Barri Vell de Girona. Tapes &middot; Cerveses &middot; C&ograve;ctels.">
+  <meta property="og:title" content="La Cerveseria del Barri Vell &middot; Girona">
+  <meta property="og:description" content="Bon ambient, bones tapes i molt de car&agrave;cter. Al cor del Barri Vell.">
+  <meta property="og:image" content="public/images/real/foto-07.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,300;1,9..144,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/night.css">
+</head>
+<body>
+
+<!-- Top accent line -->
+<div class="top-accent" aria-hidden="true"></div>
+
+<!-- ============================================================
+     NAVBAR
+     ============================================================ -->
+<nav id="navbar" role="navigation" aria-label="Navegaci&oacute; principal">
+  <a href="#" class="nav-logo-wrap" aria-label="Tornar a l'inici">
+    <div class="nav-logo-badge">
+      <img src="public/images/real/foto-14.jpg" alt="Logo La Cerveseria del Barri Vell" loading="eager" width="40" height="40">
+    </div>
+    <span class="nav-logo-text">LA CERVE</span>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#qui-som">Qui som</a></li>
+    <li><a href="#dia-nit">Dia &amp; Nit</a></li>
+    <li><a href="carta.html">Carta</a></li>
+    <li><a href="#galeria">Gal&middot;leria</a></li>
+    <li><a href="#esdeveniments">Agenda</a></li>
+    <li><a href="#contacte" class="nav-cta">Trobar-nos</a></li>
+  </ul>
+
+  <button class="hamburger" id="hamburger" aria-label="Obrir men&uacute;" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Men&uacute; m&ograve;bil">
+  <button class="mobile-close" id="mobile-close" aria-label="Tancar men&uacute;">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <nav aria-label="Men&uacute; m&ograve;bil">
+    <a href="#qui-som">Qui som</a>
+    <a href="#dia-nit">Dia &amp; Nit</a>
+    <a href="carta.html">Carta</a>
+    <a href="#galeria">Gal&middot;leria</a>
+    <a href="#esdeveniments">Agenda</a>
+    <a href="#contacte">Trobar-nos</a>
+  </nav>
+  <div class="mobile-footer">
+    <span>Carrer de la Cort Reial, 4 &middot; Girona</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section id="hero" aria-label="Hero principal">
+  <div class="hero-bg" role="img" aria-label="Interior de La Cerveseria del Barri Vell de Girona amb les parets de pedra"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="hero-tag-dot" aria-hidden="true"></span>
+      Carrer de la Cort Reial, 4 &middot; Girona
+    </div>
+    <h1 class="hero-title">
+      <span class="hero-line hero-line--1">BON</span>
+      <span class="hero-line hero-line--2 accent">AMBIENT,</span>
+      <span class="hero-line hero-line--3">BONES</span>
+      <span class="hero-line hero-line--4 accent">TAPES.</span>
+    </h1>
+    <p class="hero-sub">
+      Al cor del Barri Vell. Tapes, cerveses artesanes i c&ograve;ctels.<br>
+      De dia, vermut i terrasseta. De nit, El Sotano t&apos;espera.
+    </p>
+    <div class="hero-ctas">
+      <a href="#contacte" class="btn btn-primary">Vine a trobar-nos</a>
+      <a href="carta.html" class="btn btn-ghost">Veure la carta</a>
+    </div>
+  </div>
+
+  <!-- Rotating badge with real logo -->
+  <div class="hero-badge" aria-hidden="true">
+    <svg viewBox="0 0 200 200" class="hero-badge-ring" aria-hidden="true">
+      <defs>
+        <path id="badge-circle" d="M 100,100 m -72,0 a 72,72 0 1,1 144,0 a 72,72 0 1,1 -144,0"/>
+      </defs>
+      <text font-family="Bebas Neue, sans-serif" font-size="15.5" fill="#F8B239" letter-spacing="6.5">
+        <textPath href="#badge-circle">TAPES &middot; CERVESES &middot; C&Ograve;CTELS &middot; BARRIVELL &middot;</textPath>
+      </text>
+    </svg>
+    <div class="hero-badge-logo">
+      <img src="public/images/real/foto-14.jpg" alt="Logo La Cerveseria del Barri Vell" loading="eager" width="80" height="80">
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     QUI SOM
+     ============================================================ -->
+<section id="qui-som" class="section-pad" aria-labelledby="qui-som-title">
+  <div class="container grid-2 grid-2--photo-first">
+
+    <div class="qui-som-img-wrap reveal">
+      <img
+        src="public/images/real/foto-06.jpg"
+        alt="Interior de La Cerveseria del Barri Vell amb les parets de pedra i la barra"
+        loading="lazy" width="600" height="800"
+      >
+      <div class="qui-som-badge">#lacerve &bull; La nostra comunitat</div>
+    </div>
+
+    <div class="qui-som-text">
+      <div class="section-header">
+        <span class="label">Qui som</span>
+        <h2 id="qui-som-title" class="reveal">UN LOCAL D&apos;AQUELLS QUE BUSQUES.</h2>
+      </div>
+      <p class="reveal reveal-delay-1">
+        Som La Cerveseria del Barri Vell. Un lloc on les tapes s&oacute;n de veritat,
+        les cerveses estan fredes i l&apos;ambient sempre &eacute;s el just.
+      </p>
+      <p class="reveal reveal-delay-2">
+        Estem al mig del Barri Vell de Girona, en aquell carrer que et fa
+        aturar i pensar: &laquo;aqu&iacute; hi ha de ser b&eacute;.&raquo; I s&iacute;, hi &eacute;s.
+      </p>
+      <p class="reveal reveal-delay-3">
+        De dia, vermut i llum al sol. De nit, el Sotano t&apos;espera.
+        Sempre bona m&uacute;sica, sempre bona companyia.
+      </p>
+      <div class="tags-wrap reveal reveal-delay-4">
+        <span class="pill pill-groc">Cerveses artesanes</span>
+        <span class="pill pill-verd">Tapes de mercat</span>
+        <span class="pill pill-rosa">C&ograve;ctels</span>
+        <span class="pill pill-gris">M&uacute;sica en directe</span>
+        <span class="pill pill-groc">Terrasseta</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Gradient stripe separator -->
+<div class="stripe-gradient" aria-hidden="true"></div>
+
+<!-- ============================================================
+     DIA / NIT — TWO PANELS
+     ============================================================ -->
+<section id="dia-nit" aria-label="Dia i nit a La Cerve">
+
+  <div class="panel panel-day">
+    <div class="panel-photo" role="img" aria-label="Tapes i cerveses de dia a la terrasseta" style="background-image: url('public/images/real/foto-04.jpg')"></div>
+    <div class="panel-overlay panel-overlay--day"></div>
+    <div class="panel-deco" aria-hidden="true">DIA</div>
+    <div class="panel-content">
+      <div class="panel-label">De dia</div>
+      <h3>La Cerveseria</h3>
+      <p>La terrasseta, el vermut i les tapes que no decepcionen.</p>
+      <ul>
+        <li>Tapes casolanes i de mercat</li>
+        <li>Vermut de diumenge amb tapa inclosa</li>
+        <li>Cerveses artesanes i de pressi&oacute;</li>
+        <li>Terrasseta al Barri Vell</li>
+        <li>Dijous: m&uacute;sic convidat unplugged</li>
+      </ul>
+      <a href="carta.html" class="btn btn-dark">Veure carta completa</a>
+    </div>
+  </div>
+
+  <div class="panel panel-night">
+    <div class="panel-photo" role="img" aria-label="El Sotano de nit amb les arcades de maons" style="background-image: url('public/images/real/foto-02.jpg')"></div>
+    <div class="panel-overlay panel-overlay--night"></div>
+    <div class="panel-deco" aria-hidden="true">NIT</div>
+    <div class="panel-content">
+      <div class="panel-label">De nit</div>
+      <h3>El Sotano</h3>
+      <p>Quan baixa el sol, baixem al Sotano. DJ, c&ograve;ctels i la millor gent.</p>
+      <ul>
+        <li>DJ cada cap de setmana</li>
+        <li>Dissabtes: Tapeo Rumbero</li>
+        <li>C&ograve;ctels de temporada</li>
+        <li>Ron, whisky, destil&middot;lats premium</li>
+        <li>La nit &eacute;s teva fins que el cos aguanti</li>
+      </ul>
+      <a href="https://www.instagram.com/el_sotanu_de_la_cerve/" class="btn btn-primary" target="_blank" rel="noopener">
+        Segueix @el_sotanu_de_la_cerve
+      </a>
+    </div>
+  </div>
+
+</section>
+
+<!-- Marquee strip — transition between moods -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span>BON AMBIENT &nbsp;&middot;&nbsp; BONES TAPES &nbsp;&middot;&nbsp; CERVESES ARTESANES &nbsp;&middot;&nbsp; EL SOTANO &nbsp;&middot;&nbsp; BARRI VELL &nbsp;&middot;&nbsp; GIRONA &nbsp;&middot;&nbsp; DJ SESSIONS &nbsp;&middot;&nbsp; VERMUT DE DIUMENGE &nbsp;&middot;&nbsp; TAPEO RUMBERO &nbsp;&middot;&nbsp; M&Uacute;SICA EN DIRECTE &nbsp;&middot;&nbsp; C&Ograve;CTELS &nbsp;&middot;&nbsp; </span>
+    <span aria-hidden="true">BON AMBIENT &nbsp;&middot;&nbsp; BONES TAPES &nbsp;&middot;&nbsp; CERVESES ARTESANES &nbsp;&middot;&nbsp; EL SOTANO &nbsp;&middot;&nbsp; BARRI VELL &nbsp;&middot;&nbsp; GIRONA &nbsp;&middot;&nbsp; DJ SESSIONS &nbsp;&middot;&nbsp; VERMUT DE DIUMENGE &nbsp;&middot;&nbsp; TAPEO RUMBERO &nbsp;&middot;&nbsp; M&Uacute;SICA EN DIRECTE &nbsp;&middot;&nbsp; C&Ograve;CTELS &nbsp;&middot;&nbsp; </span>
+  </div>
+</div>
+
+<!-- ============================================================
+     CARTA HIGHLIGHTS
+     ============================================================ -->
+<section id="carta-highlights" class="section-pad" aria-labelledby="carta-title">
+  <div class="container">
+    <div class="carta-header">
+      <div class="section-header">
+        <span class="label">El que fem b&eacute;</span>
+        <h2 id="carta-title" class="reveal">TAPES QUE NO DECEPCIONEN.</h2>
+      </div>
+      <a href="carta.html" class="btn btn-outline reveal">Carta completa</a>
+    </div>
+
+    <div class="food-grid">
+
+      <article class="food-card reveal">
+        <div class="food-card-img">
+          <img src="public/images/real/foto-12.jpg" alt="Patates d'olot i cervesa a la terrasseta de La Cerve" loading="lazy" width="400" height="300">
+        </div>
+        <div class="food-card-body">
+          <div class="food-cat">Tapes</div>
+          <h3>Patates de la casa <span class="badge badge-popular">Popular</span></h3>
+          <p>Cruixents per fora, tendres per dins.</p>
+          <div class="food-price">4,50&euro;</div>
+        </div>
+      </article>
+
+      <article class="food-card featured reveal reveal-delay-1">
+        <div class="food-card-img">
+          <img src="public/images/real/foto-05.jpg" alt="Patates braves i sticks de pollastre amb cervesa" loading="lazy" width="400" height="300">
+        </div>
+        <div class="food-card-body">
+          <div class="food-cat">Tapes</div>
+          <h3>Sticks de pollastre <span class="badge badge-featured">El + demanat</span></h3>
+          <p>Cruixents, sucosos i amb la nostra salsa secreta.</p>
+          <div class="food-price">7,50&euro;</div>
+        </div>
+      </article>
+
+      <article class="food-card reveal reveal-delay-2">
+        <div class="food-card-img">
+          <img src="public/images/real/foto-11.jpg" alt="Calamarins a la romana i sticks de pollastre des de dalt" loading="lazy" width="400" height="300">
+        </div>
+        <div class="food-card-body">
+          <div class="food-cat">Tapes</div>
+          <h3>Calamarins a la romana</h3>
+          <p>Frescos, cruixents, aioli casolana.</p>
+          <div class="food-price">8,50&euro;</div>
+        </div>
+      </article>
+
+      <article class="food-card reveal">
+        <div class="food-card-img">
+          <img src="public/images/real/foto-01.jpg" alt="Nachos amb guacamole i begudes a la terrassa de La Cerve" loading="lazy" width="400" height="300">
+        </div>
+        <div class="food-card-body">
+          <div class="food-cat">Vermut</div>
+          <h3>Vermut blanc + tapa <span class="badge badge-popular">El cl&agrave;ssic</span></h3>
+          <p>Vermut blanc de la casa, tapa del dia inclosa.</p>
+          <div class="food-price">5,00&euro;</div>
+        </div>
+      </article>
+
+      <article class="food-card reveal reveal-delay-1">
+        <div class="food-card-img">
+          <img src="public/images/real/foto-04.jpg" alt="Dos gots de cervesa artesana a la terrassa" loading="lazy" width="400" height="300">
+        </div>
+        <div class="food-card-body">
+          <div class="food-cat">Cerveses</div>
+          <h3>Tirades de pressi&oacute;</h3>
+          <p>Rosses, vermelles, IPAs. Canvia sovint.</p>
+          <div class="food-price">des de 2,50&euro;</div>
+        </div>
+      </article>
+
+      <article class="food-card reveal reveal-delay-2">
+        <div class="food-card-img">
+          <img src="public/images/real/foto-03.jpg" alt="Gerra de cervesa de nit al Sotano" loading="lazy" width="400" height="300">
+        </div>
+        <div class="food-card-body">
+          <div class="food-cat">El Sotano</div>
+          <h3>Negroni del Barri</h3>
+          <p>Gin, Campari, vermut negre, ratlla de taronja.</p>
+          <div class="food-price">8,50&euro;</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     LOGO SHOWCASE
+     ============================================================ -->
+<section id="logo-showcase" aria-label="La nostra marca">
+  <div class="logo-showcase-bg" aria-hidden="true"></div>
+  <div class="container logo-showcase-inner">
+    <div class="logo-circular-img reveal">
+      <img
+        src="public/images/real/foto-14.jpg"
+        alt="Logo de La Cerveseria del Barri Vell: Tapes, Cerveses, C&ograve;ctels"
+        loading="lazy" width="400" height="400"
+      >
+    </div>
+    <h2 class="reveal">TAPES &middot; CERVESES &middot; C&Ograve;CTELS</h2>
+    <p class="reveal reveal-delay-1">Carrer de la Cort Reial, 4 &middot; 17004 Girona</p>
+    <a href="https://www.instagram.com/cerveseria.barrivell/" target="_blank" rel="noopener" class="btn btn-dark reveal reveal-delay-2">
+      @cerveseria.barrivell
+    </a>
+  </div>
+</section>
+
+<!-- ============================================================
+     GALERIA
+     ============================================================ -->
+<section id="galeria" class="section-pad" aria-labelledby="galeria-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">Gal&middot;leria</span>
+      <h2 id="galeria-title" class="reveal">VINE I COMPROVA-HO.</h2>
+    </div>
+
+    <div class="galeria-grid reveal">
+      <div class="gal-item gal-item-1">
+        <img src="public/images/real/foto-07.jpg" alt="Barra interior de La Cerve amb les parets de pedra" loading="lazy" width="800" height="600">
+        <div class="gal-overlay"><span>Interior</span></div>
+      </div>
+      <div class="gal-item gal-item-2">
+        <img src="public/images/real/foto-05.jpg" alt="Patates i sticks de pollastre amb cervesa" loading="lazy" width="400" height="530">
+        <div class="gal-overlay"><span>Tapes</span></div>
+      </div>
+      <div class="gal-item gal-item-3">
+        <img src="public/images/real/foto-04.jpg" alt="Cerveses artesanes a la terrassa" loading="lazy" width="400" height="530">
+        <div class="gal-overlay"><span>Cerveses</span></div>
+      </div>
+      <div class="gal-item gal-item-4">
+        <img src="public/images/real/foto-09.jpg" alt="Ambient a La Cerve" loading="lazy" width="400" height="530">
+        <div class="gal-overlay"><span>Ambient</span></div>
+      </div>
+      <div class="gal-item gal-item-5">
+        <img src="public/images/real/foto-06.jpg" alt="Vista &agrave;mplia de l'interior de La Cerveseria" loading="lazy" width="800" height="450">
+        <div class="gal-overlay"><span>La Cerve</span></div>
+      </div>
+    </div>
+
+    <div class="galeria-footer">
+      <a href="https://www.instagram.com/cerveseria.barrivell/" target="_blank" rel="noopener" class="btn-instagram">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        Veure m&eacute;s a Instagram
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RESSENYES
+     ============================================================ -->
+<section id="ressenyes" class="section-pad" aria-labelledby="ressenyes-title">
+  <div class="container">
+    <div class="section-header">
+      <span class="label">El que diuen</span>
+      <h2 id="ressenyes-title" class="reveal">ELLS HI VAN ANAR. TU, QUAN?</h2>
+    </div>
+
+    <div class="ressenyes-grid">
+      <article class="ressenyar-card reveal">
+        <div class="stars" aria-label="5 estrelles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>
+          <p>&ldquo;Les millors tapes de la ciutat. La russa, les braves i els sticks de pollastre estan bon&iacute;ssims. Molt bon ambient i m&uacute;sica en directe. Hi tornarem segur.&rdquo;</p>
+        </blockquote>
+        <div class="ressenyar-author">
+          <div class="author-avatar" aria-hidden="true">M</div>
+          <div class="author-info"><strong>Maria R.</strong><span>Google &bull; 5 estrelles</span></div>
+        </div>
+      </article>
+
+      <article class="ressenyar-card reveal reveal-delay-1">
+        <div class="stars" aria-label="5 estrelles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>
+          <p>&ldquo;Un lloc d&apos;aquells que trobes d&apos;accident i marxes pensant que hi tornar&agrave;s. Personal genial, bon preu i les patates de la casa&hellip; ni parlar-ne. Imprescindible al Barri Vell.&rdquo;</p>
+        </blockquote>
+        <div class="ressenyar-author">
+          <div class="author-avatar" aria-hidden="true">J</div>
+          <div class="author-info"><strong>Jordi P.</strong><span>TripAdvisor &bull; 5 estrelles</span></div>
+        </div>
+      </article>
+
+      <article class="ressenyar-card reveal reveal-delay-2">
+        <div class="stars" aria-label="5 estrelles">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>
+          <p>&ldquo;Porcions generoses, servei molt r&agrave;pid i l&apos;ambient &eacute;s fant&agrave;stic. Gran descobriment al Barri Vell. El stick de tartar de carn era genial. Tornarem!&rdquo;</p>
+        </blockquote>
+        <div class="ressenyar-author">
+          <div class="author-avatar" aria-hidden="true">S</div>
+          <div class="author-info"><strong>Sofia A.</strong><span>Google &bull; 5 estrelles</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ESDEVENIMENTS
+     ============================================================ -->
+<section id="esdeveniments" class="section-pad" aria-labelledby="esdeveniments-title">
+  <div class="container grid-2">
+    <div>
+      <div class="section-header">
+        <span class="label">Agenda</span>
+        <h2 id="esdeveniments-title" class="reveal">L&apos;AMBIENT QUE BUSQUES.</h2>
+        <p class="reveal reveal-delay-1">Cada setmana, alguna cosa passa a La Cerve.</p>
+      </div>
+      <div class="events-list">
+        <div class="event-item reveal reveal-delay-1">
+          <div class="event-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div>
+            <div class="event-day">Divendres i dissabtes</div>
+            <div class="event-desc">DJ al Sotano &mdash; des de les 22h</div>
+          </div>
+        </div>
+        <div class="event-item reveal reveal-delay-2">
+          <div class="event-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.53 4.92.42-3.73 3.23L16.23 18z"/></svg>
+          </div>
+          <div>
+            <div class="event-day">Diumenges</div>
+            <div class="event-desc">Vermut especial amb tapa incl&ograve;sa</div>
+          </div>
+        </div>
+        <div class="event-item reveal reveal-delay-3">
+          <div class="event-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </div>
+          <div>
+            <div class="event-day">Dijous</div>
+            <div class="event-desc">M&uacute;sic convidat &mdash; Live unplugged</div>
+          </div>
+        </div>
+        <div class="event-item reveal reveal-delay-4">
+          <div class="event-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9z"/></svg>
+          </div>
+          <div>
+            <div class="event-day">Cada dissabte</div>
+            <div class="event-desc">Tapeo Rumbero &mdash; l&apos;esdeveniment estrella</div>
+          </div>
+        </div>
+      </div>
+      <a href="https://www.instagram.com/cerveseria.barrivell/" target="_blank" rel="noopener" class="btn btn-primary reveal">
+        Segueix l&apos;agenda a Instagram
+      </a>
+    </div>
+
+    <!-- Events visual — photo instead of plain black box -->
+    <div class="events-visual reveal reveal-delay-2">
+      <img src="public/images/real/foto-08.jpg" alt="Ambient animat a La Cerve" loading="lazy" width="600" height="800">
+      <div class="events-visual-overlay">
+        <strong>L&apos;AMBIENT<br>QUE BUSQUES.</strong>
+        <p>Bona m&uacute;sica, bona gent,<br>bon lloc. Aix&ograve; &eacute;s La Cerve.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     EL SOTANO — NIGHT HERO (Night mode trigger)
+     ============================================================ -->
+<section id="el-sotano" aria-labelledby="sotano-title">
+  <div class="sotano-bg" role="img" aria-label="El Sotano de la Cerveseria Barrivell de nit amb les arcades de maons"></div>
+  <div class="sotano-overlay"></div>
+  <div class="sotano-content">
+    <div class="sotano-label">De nit som</div>
+    <h2 id="sotano-title" class="sotano-title">EL SOTANO</h2>
+    <div class="sotano-subtitle">de la Cerve</div>
+    <div class="sotano-tags">DJ &middot; C&ograve;ctels &middot; Nit &middot; Girona &middot; @el_sotanu_de_la_cerve</div>
+    <a href="#sotano-detall" class="btn btn-red">Descobreix la nit</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     SOTANO DETALL
+     ============================================================ -->
+<section id="sotano-detall" aria-labelledby="sotano-detall-title">
+  <div class="container grid-2">
+    <div class="sotano-detall-text">
+      <h2 id="sotano-detall-title" class="reveal">Quan baixa el sol,<br>baixem al Sotano.</h2>
+      <p class="reveal reveal-delay-1">DJ, c&ograve;ctels i la millor gent de Girona. Cada cap de setmana transformem la cerveseria en alguna cosa diferent.</p>
+      <p class="reveal reveal-delay-2">L&apos;ambient canvia, la m&uacute;sica puja i la nit &eacute;s teva fins que el cos aguanti.</p>
+      <ul class="sotano-list reveal reveal-delay-3">
+        <li>DJs cada cap de setmana</li>
+        <li>Dissabtes: Tapeo Rumbero</li>
+        <li>Dijous: M&uacute;sica en directe</li>
+        <li>C&ograve;ctels de temporada</li>
+        <li>Ron, whisky, destil&middot;lats premium</li>
+      </ul>
+      <div class="reveal reveal-delay-4">
+        <a href="https://www.instagram.com/el_sotanu_de_la_cerve/" target="_blank" rel="noopener" class="btn btn-red">
+          Segueix @el_sotanu_de_la_cerve
+        </a>
+      </div>
+    </div>
+    <div class="sotano-detall-img reveal reveal-delay-1">
+      <img src="public/images/real/foto-02.jpg" alt="Interior del Sotano amb les arcades de maons i llums violetes" loading="lazy" width="600" height="450">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     COCKTELS DEL SOTANO
+     ============================================================ -->
+<section id="cocktels" aria-labelledby="cocktels-title">
+  <div class="cocktels-bg-img" aria-hidden="true"></div>
+  <div class="cocktels-content container">
+    <div class="section-header">
+      <span class="label">Nit</span>
+      <h2 id="cocktels-title" class="reveal">C&Ograve;CTELS DEL SOTANO.</h2>
+      <p class="reveal reveal-delay-1 cocktels-sub">Creats per a la nit del Barri Vell.</p>
+    </div>
+    <div class="cocktels-grid">
+      <article class="coctel-card reveal">
+        <div class="coctel-name">Negroni del Barri</div>
+        <div class="coctel-desc">Gin, Campari, vermut negre, ratlla de taronja.</div>
+        <div class="coctel-price">8,50&euro;</div>
+      </article>
+      <article class="coctel-card reveal reveal-delay-1">
+        <div class="coctel-name">Spritz Mediterrani</div>
+        <div class="coctel-desc">Aperol, cava, soda i roman&iacute; fresc.</div>
+        <div class="coctel-price">7,50&euro;</div>
+      </article>
+      <article class="coctel-card reveal reveal-delay-2">
+        <div class="coctel-name">Gin T&ograve;nica de la casa</div>
+        <div class="coctel-desc">Gin premium, t&ograve;nica artesana, garnish del dia.</div>
+        <div class="coctel-price">9,00&euro;</div>
+      </article>
+      <article class="coctel-card reveal reveal-delay-3">
+        <div class="coctel-name">C&ograve;ctel del Sotano</div>
+        <div class="coctel-desc">Creaci&oacute; de temporada. Canvia cada mes.</div>
+        <div class="coctel-price">9,50&euro;</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACTE
+     ============================================================ -->
+<section id="contacte" class="section-pad" aria-labelledby="contacte-title">
+  <div class="container contacte-content grid-2">
+    <div>
+      <h2 id="contacte-title" class="contacte-title reveal">ESTEM<br><span>ESPERANT-TE.</span></h2>
+      <p class="contacte-sub reveal reveal-delay-1">Vine a tastar-ho. Trucar no cal, per&ograve; s&apos;agra&iuml;x.<br>Carrer de la Cort Reial, 4 &middot; 17004 Girona</p>
+      <div class="contacte-ctas reveal reveal-delay-2">
+        <a href="https://wa.me/34XXXXXXXXX" class="cta-link wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://www.instagram.com/cerveseria.barrivell/" class="cta-link" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          @cerveseria.barrivell
+        </a>
+        <a href="mailto:info@cerveseria-barrivell.cat" class="cta-link" aria-label="Email">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          info@cerveseria-barrivell.cat
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="horaris">
+        <h3>Horaris</h3>
+        <div class="horari-row"><span class="day">Dilluns &ndash; Dimecres</span><span class="time">12:00 &ndash; 24:00</span></div>
+        <div class="horari-row"><span class="day">Dijous</span><span class="time">12:00 &ndash; 01:00</span></div>
+        <div class="horari-row"><span class="day">Divendres</span><span class="time">12:00 &ndash; 02:30</span></div>
+        <div class="horari-row highlight"><span class="day">Dissabte</span><span class="time">12:00 &ndash; 03:00</span></div>
+        <div class="horari-row"><span class="day">Diumenge</span><span class="time">11:00 &ndash; 24:00</span></div>
+      </div>
+      <a href="https://maps.google.com/?q=Carrer+de+la+Cort+Reial+4+Girona" target="_blank" rel="noopener" class="map-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        Carrer de la Cort Reial, 4 &middot; 17004 Girona
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer id="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo-img">
+        <img src="public/images/real/foto-14.jpg" alt="Logo La Cerve" loading="lazy" width="36" height="36">
+      </div>
+      <span class="footer-logo-text">LA CERVE</span>
+    </div>
+    <div class="footer-copy">&copy; 2025 La Cerveseria del Barri Vell &middot; Girona</div>
+    <nav class="footer-links" aria-label="Peu de p&agrave;gina">
+      <a href="#">Av&iacute;s legal</a>
+      <a href="#">Privacitat</a>
+      <a href="https://www.instagram.com/cerveseria.barrivell/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- WhatsApp flotant -->
+<a id="wa-float" href="https://wa.me/34XXXXXXXXX" target="_blank" rel="noopener" aria-label="Contacta'ns per WhatsApp" title="Escriu-nos per WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script src="js/night.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

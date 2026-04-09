@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta &mdash; Cerveseria Barrivell &middot; Girona</title>
+  <meta name="description" content="La carta completa de la Cerveseria Barrivell: tapes, entrepans, plats, cerveses, vermut i c&ograve;ctels del Sotano.">
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/night.css">
+  <style>
+    /* ── CARTA PAGE SPECIFIC ─────────────────────────────── */
+    body { background: var(--blanc); }
+
+    /* Nav carta — always opaque on this page */
+    #navbar { background: rgba(255,255,255,0.98); backdrop-filter: blur(16px);
+              box-shadow: 0 2px 24px rgba(0,0,0,0.07); }
+    #navbar .nav-logo-text { color: var(--negre) !important; }
+    #navbar .nav-links a { color: #666; }
+    #navbar .nav-links a:hover { color: var(--negre); }
+    #navbar .hamburger span { background: var(--negre); }
+
+    /* Hero carta */
+    .carta-hero {
+      min-height: 42vh;
+      background: var(--negre);
+      display: flex; align-items: flex-end;
+      padding-bottom: 4rem; padding-top: 8rem;
+      position: relative; overflow: hidden;
+    }
+    .carta-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url('public/images/real/foto-05.jpg');
+      background-size: cover; background-position: center top;
+      opacity: 0.22; pointer-events: none;
+    }
+    .carta-hero-content { position: relative; z-index: 1; }
+    .carta-hero h1 {
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      color: #fff; margin-bottom: 0.75rem; line-height: 1.0;
+      letter-spacing: 0.04em;
+    }
+    .carta-hero h1 em { font-style: normal; color: var(--groc); }
+    .carta-hero p { color: rgba(255,255,255,0.55); font-size: 0.95rem; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.5); font-size: 0.85rem; font-weight: 500;
+      margin-bottom: 1.5rem; transition: color 0.3s ease;
+    }
+    .back-link:hover { color: #fff; }
+
+    /* Filter bar */
+    .filter-bar-wrap {
+      position: sticky; top: 64px; z-index: 100;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      padding-block: 0.75rem;
+    }
+    .filter-bar {
+      display: flex; gap: 0.5rem; flex-wrap: wrap;
+      max-width: 1200px; margin-inline: auto; padding-inline: 1.5rem;
+    }
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.45rem 1.1rem; border-radius: 3rem;
+      font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em;
+      color: #666; background: transparent;
+      border: 1.5px solid rgba(0,0,0,0.12);
+      cursor: pointer; transition: all 0.25s ease;
+      font-family: 'Outfit', sans-serif;
+    }
+    .filter-btn:hover { border-color: var(--groc-d); color: var(--groc-d); }
+    .filter-btn.active {
+      background: var(--negre); color: var(--groc); border-color: var(--negre);
+    }
+    .filter-btn svg { flex-shrink: 0; }
+
+    /* Carta sections */
+    .carta-body { max-width: 1200px; margin-inline: auto; padding-inline: 1.5rem; padding-bottom: 6rem; }
+
+    .carta-section { padding-top: 4rem; }
+    .carta-section-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 2rem; padding-bottom: 1rem;
+      border-bottom: 2px solid var(--gris-l);
+    }
+    .carta-section-icon {
+      width: 44px; height: 44px; border-radius: 0.75rem;
+      background: rgba(248,178,57,0.1); display: flex; align-items: center;
+      justify-content: center; color: var(--groc-d); flex-shrink: 0;
+    }
+    .carta-section-header h2 {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      color: var(--negre); margin: 0;
+    }
+    .carta-section-header p {
+      font-size: 0.88rem; color: var(--text-muted); margin: 0.15rem 0 0;
+    }
+
+    /* Item table */
+    .carta-items { display: flex; flex-direction: column; gap: 0; }
+    .carta-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: auto auto;
+      gap: 0.1rem 1rem;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: background 0.2s ease;
+    }
+    .carta-item:last-child { border-bottom: none; }
+    .carta-item:hover { background: rgba(248,178,57,0.04); margin-inline: -1rem; padding-inline: 1rem; border-radius: 0.5rem; }
+    .item-name-wrap { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .item-name {
+      font-family: 'Outfit', sans-serif; font-size: 1.05rem; font-weight: 700;
+      color: var(--negre);
+    }
+    .item-desc {
+      color: var(--text-muted); font-size: 0.88rem; line-height: 1.5;
+      grid-column: 1; grid-row: 2;
+    }
+    .item-price {
+      font-family: 'Bebas Neue', sans-serif; font-size: 1.25rem; font-weight: 400;
+      color: var(--negre); grid-column: 2; grid-row: 1 / 3;
+      align-self: center; white-space: nowrap;
+    }
+    .badge-strong { background: rgba(248,178,57,0.2); color: var(--groc-d); font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 3rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .badge-new    { background: rgba(144,186,138,0.2); color: var(--verd-d); font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 3rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .badge-vegan  { background: rgba(144,186,138,0.2); color: var(--verd-d); font-size: 0.68rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 3rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* Cocktels section — dark */
+    .carta-section.cocktels-section {
+      background: #0D0D0D;
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+      padding-block: 4rem;
+      border-radius: 1.5rem;
+      margin-top: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .carta-section.cocktels-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(#1a0000 1px, transparent 1px);
+      background-size: 24px 24px; opacity: 0.6; pointer-events: none;
+    }
+    .carta-section.cocktels-section .carta-section-header {
+      border-bottom-color: rgba(255,255,255,0.08);
+      position: relative; z-index: 1;
+    }
+    .carta-section.cocktels-section .carta-section-header h2 { color: var(--gold, #D4AF37); }
+    .carta-section.cocktels-section .carta-section-header p  { color: rgba(255,255,255,0.35); }
+    .carta-section.cocktels-section .carta-section-icon { background: rgba(212,175,55,0.1); color: var(--gold, #D4AF37); }
+    .carta-section.cocktels-section .carta-items { position: relative; z-index: 1; }
+    .carta-section.cocktels-section .carta-item { border-bottom-color: rgba(255,255,255,0.06); }
+    .carta-section.cocktels-section .carta-item:hover { background: rgba(204,26,26,0.06); }
+    .carta-section.cocktels-section .item-name { color: #fff; }
+    .carta-section.cocktels-section .item-desc { color: rgba(255,255,255,0.4); }
+    .carta-section.cocktels-section .item-price { color: var(--gold, #D4AF37); }
+
+    /* CTA final */
+    .carta-cta {
+      margin-top: 4rem; text-align: center;
+      padding: 3rem 2rem;
+      background: var(--negre);
+      border-radius: 1.5rem; position: relative; overflow: hidden;
+    }
+    .carta-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 20px 20px; pointer-events: none;
+    }
+    .carta-cta h2 {
+      color: #fff; font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin-bottom: 0.75rem; position: relative; z-index: 1;
+    }
+    .carta-cta p {
+      color: rgba(255,255,255,0.75); margin-bottom: 1.75rem;
+      position: relative; z-index: 1;
+    }
+    .carta-cta .btn { position: relative; z-index: 1; }
+
+    /* Responsive carta */
+    @media (max-width: 600px) {
+      .filter-bar { gap: 0.35rem; }
+      .filter-btn { font-size: 0.75rem; padding: 0.4rem 0.85rem; }
+      .carta-section.cocktels-section { margin-inline: -1.5rem; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR — sense botó WhatsApp -->
+<nav id="navbar" role="navigation" aria-label="Navegaci&oacute; principal">
+  <a href="index.html" class="nav-logo-wrap" aria-label="Tornar a l'inici">
+    <div class="nav-logo-badge" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M5 3v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3H5zm4 14H7v-2h2v2zm0-4H7v-2h2v2zm4 4h-2v-2h2v2zm0-4h-2v-2h2v2zm4 4h-2v-2h2v2zm0-4h-2v-2h2v2zM3 1v2h18V1H3z" fill="#000"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">LA CERVE</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html#qui-som">Qui som</a></li>
+    <li><a href="index.html#dia-nit">Dia &amp; Nit</a></li>
+    <li><a href="carta.html" aria-current="page">Carta</a></li>
+    <li><a href="index.html#galeria">Gal&middot;leria</a></li>
+    <li><a href="index.html#contacte">Trobar-nos</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Obrir men&uacute;" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true">
+  <button class="mobile-close" id="mobile-close" aria-label="Tancar men&uacute;">&times;</button>
+  <a href="index.html">Inici</a>
+  <a href="index.html#qui-som">Qui som</a>
+  <a href="carta.html">Carta</a>
+  <a href="index.html#contacte">Trobar-nos</a>
+</div>
+
+<!-- HERO -->
+<header class="carta-hero" aria-labelledby="carta-hero-title">
+  <div class="container carta-hero-content">
+    <a href="index.html" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      Tornar a l&apos;inici
+    </a>
+    <h1 id="carta-hero-title">TAPES QUE<br><em>NO DECEPCIONEN.</em></h1>
+    <p>Cuina de mercat, producte de qualitat, receptes de casa. Tot al Barri Vell.</p>
+  </div>
+</header>
+
+<!-- FILTER BAR -->
+<div class="filter-bar-wrap" role="navigation" aria-label="Filtres de la carta">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="tot" aria-pressed="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+      Tot
+    </button>
+    <button class="filter-btn" data-filter="tapes" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-5-15.03-5-15.03 0v4h15.03v-4z"/></svg>
+      Tapes
+    </button>
+    <button class="filter-btn" data-filter="entrepans" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h2V3c-1.1 0-2 .9-2 2zm0 8h2v-2H3v2zm4 8h2v-2H7v2zm-4-4h2v-2H3v2zm10-16H9v2h4V1zm6 0v2h2c0-1.1-.9-2-2-2zM3 1v2h2V1H3zm0 16h2v-2H3v2zM19 5h2c0-1.1-.9-2-2-2v2zm0 8h2v-2h-2v2zm-8 8h2v-2h-2v2zm0-16h2V1h-2v4zm0 16h2v-2h-2v2z"/></svg>
+      Entrepans
+    </button>
+    <button class="filter-btn" data-filter="plats" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+      Plats
+    </button>
+    <button class="filter-btn" data-filter="cerveses" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3H5zm4 15H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V8h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V8h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V8h2v2zM3 1v2h18V1H3z"/></svg>
+      Cerveses
+    </button>
+    <button class="filter-btn" data-filter="vermut" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+      Vermut
+    </button>
+    <button class="filter-btn" data-filter="cocktels" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 5V3H3v2l8 9v5H6v2h12v-2h-5v-5l8-9zM7.43 7L5.66 5h12.69l-1.78 2H7.43z"/></svg>
+      C&ograve;ctels
+    </button>
+  </div>
+</div>
+
+<!-- CARTA BODY -->
+<main class="carta-body" id="main-content">
+
+  <!-- TAPES -->
+  <section class="carta-section" data-section="tapes" aria-labelledby="tapes-title">
+    <div class="carta-section-header">
+      <div class="carta-section-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.06 22.99h1.66c.84 0 1.53-.64 1.63-1.46L23 5.05h-5V1h-1.97v4.05h-4.97l.3 2.34c1.71.47 3.31 1.32 4.27 2.26 1.44 1.42 2.43 2.89 2.43 5.29v8.05zM1 21.99V21h15.03v.99c0 .55-.45 1-1.01 1H2.01c-.56 0-1.01-.45-1.01-1zm15.03-7c0-5-15.03-5-15.03 0v4h15.03v-4z"/></svg>
+      </div>
+      <div>
+        <h2 id="tapes-title">Tapes</h2>
+        <p>Cuina de mercat. Les m&eacute;s demanades de Girona.</p>
+      </div>
+    </div>
+    <div class="carta-items" role="list">
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Patates de la casa</span><span class="badge-strong">Popular</span></div>
+        <div class="item-desc">Cruixents per fora, tendres per dins.</div>
+        <div class="item-price">4,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Patates braves</span><span class="badge-strong">Popular</span></div>
+        <div class="item-desc">Salsa brava casolana.</div>
+        <div class="item-price">4,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Sticks de pollastre</span><span class="badge-strong">El + demanat</span></div>
+        <div class="item-desc">Cruixents, sucosos, salsa secreta.</div>
+        <div class="item-price">7,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Croquetes de l&apos;&agrave;via</span></div>
+        <div class="item-desc">Cremoses per dins, daurades per fora.</div>
+        <div class="item-price">6,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Ous trencats amb trufa</span><span class="badge-new">Nou</span></div>
+        <div class="item-desc">Patata, ou ferrat, pernil ib&egrave;ric, oli de trufa.</div>
+        <div class="item-price">9,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Calamarins a la romana</span></div>
+        <div class="item-desc">Frescos, cruixents, aioli casolana.</div>
+        <div class="item-price">8,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Tartar de vedella</span></div>
+        <div class="item-desc">Carn picada, mostassa, t&agrave;peres, pa torrat.</div>
+        <div class="item-price">11,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Russeta</span><span class="badge-strong">Popular</span></div>
+        <div class="item-desc">Amanida russa casolana, cremosa.</div>
+        <div class="item-price">4,00&euro;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTREPANS -->
+  <section class="carta-section" data-section="entrepans" aria-labelledby="entrepans-title">
+    <div class="carta-section-header">
+      <div class="carta-section-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h2V3c-1.1 0-2 .9-2 2zm0 8h2v-2H3v2zm4 8h2v-2H7v2zm-4-4h2v-2H3v2zm10-16H9v2h4V1zm6 0v2h2c0-1.1-.9-2-2-2zM3 1v2h2V1H3zm0 16h2v-2H3v2zM19 5h2c0-1.1-.9-2-2-2v2zm0 8h2v-2h-2v2zm-8 8h2v-2h-2v2zm0-16h2V1h-2v4zm0 16h2v-2h-2v2z"/></svg>
+      </div>
+      <div>
+        <h2 id="entrepans-title">Entrepans</h2>
+        <p>Pa de qualitat, farcits generosos.</p>
+      </div>
+    </div>
+    <div class="carta-items" role="list">
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Entrap&agrave; de calamars</span></div>
+        <div class="item-desc">Pa de vidre, calamar, aioli, tom&agrave;quet.</div>
+        <div class="item-price">8,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Bikini Barrivell</span><span class="badge-strong">Popular</span></div>
+        <div class="item-desc">Pernil dol&ccedil;, emmental, pa de motlle torrat.</div>
+        <div class="item-price">6,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Montadito de botifarr&oacute;n</span></div>
+        <div class="item-desc">Pa torrat, botifarra negra, poma confitada.</div>
+        <div class="item-price">5,50&euro;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATS -->
+  <section class="carta-section" data-section="plats" aria-labelledby="plats-title">
+    <div class="carta-section-header">
+      <div class="carta-section-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>
+      </div>
+      <div>
+        <h2 id="plats-title">Plats</h2>
+        <p>Contundents, generosos, per tenir gana.</p>
+      </div>
+    </div>
+    <div class="carta-items" role="list">
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Hamburgesa Barrivell</span><span class="badge-strong">El plat fort</span></div>
+        <div class="item-desc">Vedella, cheddar, ceba caramel&middot;litzada, salsa, patates.</div>
+        <div class="item-price">12,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Hamburgesa vegana</span><span class="badge-vegan">Vegana</span></div>
+        <div class="item-desc">Llegum, formatge veg&agrave;, ruca, cherry.</div>
+        <div class="item-price">11,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Costelles BBQ</span></div>
+        <div class="item-desc">Mig rack, salsa barbacoa casolana, patates.</div>
+        <div class="item-price">15,00&euro;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERVESES -->
+  <section class="carta-section" data-section="cerveses" aria-labelledby="cerveses-title">
+    <div class="carta-section-header">
+      <div class="carta-section-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3H5zm4 15H7v-2h2v2zm0-4H7v-2h2v2zm0-4H7V8h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V8h2v2zm4 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V8h2v2zM3 1v2h18V1H3z"/></svg>
+      </div>
+      <div>
+        <h2 id="cerveses-title">Cerveses</h2>
+        <p>Sempre fredes. Selecci&oacute; que canvia sovint.</p>
+      </div>
+    </div>
+    <div class="carta-items" role="list">
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Tirades de pressi&oacute;</span></div>
+        <div class="item-desc">Rosses, vermelles, IPAs. Canvia sovint.</div>
+        <div class="item-price">des de 2,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Cerveses belgues</span></div>
+        <div class="item-desc">Duvel, Leffe Brune, Chimay Bleu.</div>
+        <div class="item-price">des de 4,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Artesanes catalanes</span></div>
+        <div class="item-desc">Moritz, Edge, La Pirata.</div>
+        <div class="item-price">des de 4,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Sense alcohol 0,0%</span></div>
+        <div class="item-desc">Sabor ple, zero ressaca.</div>
+        <div class="item-price">des de 2,50&euro;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERMUT -->
+  <section class="carta-section" data-section="vermut" aria-labelledby="vermut-title">
+    <div class="carta-section-header">
+      <div class="carta-section-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg>
+      </div>
+      <div>
+        <h2 id="vermut-title">Vermut</h2>
+        <p>El ritual del diumenge. I de qualsevol dia.</p>
+      </div>
+    </div>
+    <div class="carta-items" role="list">
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Vermut blanc + tapa</span><span class="badge-strong">El cl&agrave;ssic</span></div>
+        <div class="item-desc">Vermut blanc de la casa, tapa del dia inclosa.</div>
+        <div class="item-price">5,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Vermut negre + tapa</span></div>
+        <div class="item-desc">Vermut negre, tapa del dia incl&ograve;sa.</div>
+        <div class="item-price">5,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Taula de vermut Barrivell</span></div>
+        <div class="item-desc">Vermut + 3 tapes + olives. Per a dos.</div>
+        <div class="item-price">18,00&euro;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COCKTELS — dark section -->
+  <section class="carta-section cocktels-section" data-section="cocktels" aria-labelledby="cocktels-carta-title">
+    <div class="carta-section-header">
+      <div class="carta-section-icon" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21 5V3H3v2l8 9v5H6v2h12v-2h-5v-5l8-9zM7.43 7L5.66 5h12.69l-1.78 2H7.43z"/></svg>
+      </div>
+      <div>
+        <h2 id="cocktels-carta-title">C&ograve;ctels del Sotano</h2>
+        <p>De nit, la carta canvia. Benvingut al Sotano.</p>
+      </div>
+    </div>
+    <div class="carta-items" role="list">
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Negroni del Barri</span></div>
+        <div class="item-desc">Gin, Campari, vermut negre, ratlla de taronja.</div>
+        <div class="item-price">8,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Spritz Mediterrani</span></div>
+        <div class="item-desc">Aperol, cava, soda, roman&iacute; fresc.</div>
+        <div class="item-price">7,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Gin T&ograve;nica de la casa</span></div>
+        <div class="item-desc">Gin premium, t&ograve;nica artesana, garnish del dia.</div>
+        <div class="item-price">9,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">C&ograve;ctel del Sotano</span></div>
+        <div class="item-desc">Creaci&oacute; de temporada. Canvia cada mes.</div>
+        <div class="item-price">9,50&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Ron, whisky, destil&middot;lats</span></div>
+        <div class="item-desc">Selecci&oacute; premium. Pregunta&apos;ns.</div>
+        <div class="item-price">des de 7,00&euro;</div>
+      </div>
+      <div class="carta-item" role="listitem">
+        <div class="item-name-wrap"><span class="item-name">Mocktails 0%</span></div>
+        <div class="item-desc">Sabor ple, zero ressaca.</div>
+        <div class="item-price">6,50&euro;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <div class="carta-cta" role="complementary" aria-label="Reserva per WhatsApp">
+    <h2 style="font-family:'Bebas Neue',sans-serif;letter-spacing:0.04em;font-size:clamp(1.8rem,3.5vw,3rem);">T&apos;HA OBERT LA GANA?</h2>
+    <p>Reserva taula per WhatsApp o vine directament. Sempre hi ha lloc per a tu al Barri Vell.</p>
+    <a href="https://wa.me/34XXXXXXXXX" class="btn btn-primary" target="_blank" rel="noopener" aria-label="Reservar taula per WhatsApp">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Reserva per WhatsApp
+    </a>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-logo">LA CERVE</div>
+    <div class="footer-copy">&copy; 2025 La Cerveseria del Barri Vell &middot; Girona</div>
+    <nav class="footer-links" aria-label="Enlla&ccedil;os del peu de p&agrave;gina">
+      <a href="#">Av&iacute;s legal</a>
+      <a href="#">Privacitat</a>
+      <a href="https://www.instagram.com/cerveseria.barrivell/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a id="wa-float" href="https://wa.me/34XXXXXXXXX" target="_blank" rel="noopener" aria-label="Contacta&apos;ns per WhatsApp" title="Escriu-nos per WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
